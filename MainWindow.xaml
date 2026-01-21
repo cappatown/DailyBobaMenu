@@ -1,0 +1,134 @@
+﻿<Window x:Class="DailyBobaMenu.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:DailyBobaMenu"
+        mc:Ignorable="d"
+        Title="Welcome to Boba Buddies!"
+        SizeToContent="Height"
+        MinWidth="500"
+        ResizeMode="CanMinimize">
+    <Window.Resources>
+        <!-- Style for menu items -->
+        <Style x:Key="MenuItemText" TargetType="TextBlock">
+            <Setter Property="FontFamily" Value="Copperplate Gothic Bold"/>
+            <Setter Property="FontSize" Value="20"/>
+            <Setter Property="Foreground" Value="#80461B"/>
+            <Setter Property="TextWrapping" Value="Wrap"/>
+            <Setter Property="MaxWidth" Value="200"/>
+            <Setter Property="HorizontalAlignment" Value="Left"/>
+            <Setter Property="VerticalAlignment" Value="Center"/>
+            <Setter Property="TextAlignment" Value="Left"/>
+            <Setter Property="Margin" Value="0,12"/>
+        </Style>
+
+        <!-- Style for menu prices -->
+
+        <Style x:Key="MenuPrice" TargetType="Border">
+            <Setter Property="CornerRadius" Value="14"/>
+            <Setter Property="Padding" Value="20,12"/>
+            <Setter Property="MinWidth" Value="100"/>
+            <Setter Property="MinHeight" Value="44"/>
+            <Setter Property="Background" Value="#7B3F00"/>
+            <Setter Property="HorizontalAlignment" Value="Stretch"/>
+            <Setter Property="VerticalAlignment" Value="Center"/>
+            <Setter Property="Margin" Value="0,12"/>
+        </Style>
+
+        <SolidColorBrush x:Key="MenuBackground" Color="#F5DEB3"/>
+        <SolidColorBrush x:Key="PriceTextColor" Color="#F5DEB3"/>
+
+        <Style x:Key="MenuPriceText" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="22"/>
+            <Setter Property="FontFamily" Value="Copperplate Gothic Bold"/>
+        </Style>
+
+    </Window.Resources>
+
+    <Border BorderBrush="#F5DEB3" BorderThickness="4" CornerRadius="20" Padding="20" Margin="20" 
+            Background="{StaticResource MenuBackground}" HorizontalAlignment="Center">
+    <Grid Margin="20" Background="{StaticResource MenuBackground}" MaxWidth="600" HorizontalAlignment="Center">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/> <!-- Menu Title -->
+            <RowDefinition Height="20"/> <!-- Spacer -->
+            <RowDefinition/> <!-- item 1 -->
+            <RowDefinition/> <!-- item 2 -->
+            <RowDefinition/> <!-- item 3 -->
+            <RowDefinition/> <!-- item 4 -->
+            <RowDefinition/> <!-- item 5 -->
+            <RowDefinition/> <!-- item 6 -->
+            <RowDefinition/> <!-- extra topping -->
+        </Grid.RowDefinitions>
+        
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="50"/> <!-- spacer -->
+            <ColumnDefinition Width="Auto"/>
+            <ColumnDefinition Width="20"/>
+        </Grid.ColumnDefinitions>
+
+        <TextBlock Grid.Row="0"                  
+                   Grid.ColumnSpan="3"
+                   FontFamily="Copperplate Gothic Bold"
+                   FontSize="28"
+                   Foreground="#80461B"
+                   HorizontalAlignment="Center"
+                   TextAlignment="Center"
+                   Margin="0,0,0,20">
+            <Run Text="Daily Boba"/>
+                 
+                 <LineBreak/>
+                
+                <Run Text="Menu"/>
+
+        </TextBlock>
+
+
+        <TextBlock x:Name="item1" Grid.Row="2" Style="{StaticResource MenuItemText}"/>
+        <Border Style="{StaticResource MenuPrice}"
+                Grid.Row="2" Grid.Column="2">
+            <TextBlock x:Name="price1" Style="{StaticResource MenuPriceText}" 
+                       Foreground="{StaticResource PriceTextColor}"/>
+        </Border>
+
+        <TextBlock x:Name="item2" Grid.Row="3" Style="{StaticResource MenuItemText}"/>
+        <Border Style="{StaticResource MenuPrice}"
+                Grid.Row="3" Grid.Column="2">
+            <TextBlock x:Name="price2" Style="{StaticResource MenuPriceText}"
+            Foreground="{StaticResource PriceTextColor}"/>
+        </Border>
+
+        <TextBlock x:Name="item3" Grid.Row="4" Style="{StaticResource MenuItemText}"/>
+        <Border Style="{StaticResource MenuPrice}"
+                Grid.Row="4" Grid.Column="2">
+            <TextBlock x:Name="price3" Style="{StaticResource MenuPriceText}"
+                       Foreground="{StaticResource PriceTextColor}"/>
+        </Border>
+
+        <TextBlock x:Name="item4" Grid.Row="5" Style="{StaticResource MenuItemText}"/>
+        <Border Style="{StaticResource MenuPrice}"
+                Grid.Row="5" Grid.Column="2">
+            <TextBlock x:Name="price4" Style="{StaticResource MenuPriceText}"
+                       Foreground="{StaticResource PriceTextColor}"/>
+        </Border>
+
+        <TextBlock x:Name="item5" Grid.Row="6" Style="{StaticResource MenuItemText}"/>
+        <Border Style="{StaticResource MenuPrice}"
+               Grid.Row="6" Grid.Column="2">
+            <TextBlock x:Name="price5" Style="{StaticResource MenuPriceText}"
+                       Foreground="{StaticResource PriceTextColor}"/>
+        </Border>
+
+        <TextBlock x:Name="item6" Grid.Row="7" Style="{StaticResource MenuItemText}"/>
+        <Border Style="{StaticResource MenuPrice}"
+                Grid.Row="7" Grid.Column="2">
+            <TextBlock x:Name="price6" Style="{StaticResource MenuPriceText}"
+                       Foreground="{StaticResource PriceTextColor}"/>
+        </Border>
+
+        <TextBlock x:Name="extraTopping" FontSize="18" FontStyle="Italic" Grid.Row="8" Grid.ColumnSpan="3"
+                   HorizontalAlignment="Center" VerticalAlignment="Bottom"/>
+    </Grid>
+    </Border>
+</Window>
